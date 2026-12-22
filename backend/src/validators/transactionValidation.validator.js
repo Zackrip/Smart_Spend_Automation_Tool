@@ -22,12 +22,17 @@ const date = z.coerce
   );
 
 const base = z.object({
+  accountId: databaseId,
   amount,
-  transactionType: z.enum(TRANSACTION_CONSTANTS.TRANSACTION_TYPES),
+  transactionType: z.enum(
+    TRANSACTION_CONSTANTS.TRANSACTION_TYPES
+  ),
   categoryId: databaseId.nullable().optional(),
   merchant: z.string().trim().max(200).optional(),
   transactionDate: date,
-  paymentMethod: z.enum(TRANSACTION_CONSTANTS.PAYMENT_MODES).optional(),
+  paymentMethod: z.enum(
+    TRANSACTION_CONSTANTS.PAYMENT_MODES
+  ).optional(),
   notes: z.string().trim().max(500).optional(),
   isRecurring: z.boolean().optional(),
 });
