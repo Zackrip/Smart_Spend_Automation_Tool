@@ -1,10 +1,17 @@
-import { Op, fn, col } from "sequelize";
+import { Op } from "sequelize";
 import Transaction from "../models/transaction.model.js";
 import Category from "../models/category.model.js";
 import Account from "../models/account.model.js";
 import transactionHelper from "../utils/transaction.helper.js";
 
-// GET /api/v1/transactions gell all transactions for a user, with optional filters.
+const transactions = await Transaction.findAll({
+    include: [
+        {
+            model: Category,
+            attributes: ["id", "name", "icon", "type"],
+        },
+    ],
+});
 
 const getTransactions = async (req, res) => {
   try {
