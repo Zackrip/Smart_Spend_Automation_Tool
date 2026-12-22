@@ -1,4 +1,4 @@
-import { Op } from "sequelize";
+import { Op, fn, col } from "sequelize";
 import Transaction from "../models/transaction.model.js";
 import Category from "../models/category.model.js";
 import Account from "../models/account.model.js";
@@ -8,7 +8,7 @@ const transactions = await Transaction.findAll({
     include: [
         {
             model: Category,
-            attributes: ["id", "name", "icon", "type"],
+            as : "category",
         },
     ],
 });
