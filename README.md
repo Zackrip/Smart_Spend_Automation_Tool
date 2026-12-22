@@ -1,4 +1,4 @@
-# Smart Spend
+# Paisora
 
 > Intelligent personal expense management and budget automation platform.
 
