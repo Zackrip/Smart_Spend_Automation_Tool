@@ -5,6 +5,7 @@ import authMiddleware from "./middlewares/auth.middleware.js";
 import categoryRoutes from "./routes/category.route.js";
 import transactionRoutes from "./routes/transaction.route.js";
 import accountRoutes from "./routes/account.route.js";
+import analyticsRoutes from "./routes/analytics.route.js";
 
 const app = express();
 app.use(express.json());
@@ -20,6 +21,9 @@ app.use("/api/v1/transactions", authMiddleware, transactionRoutes);
 
 // account routes
 app.use("/api/v1/accounts", authMiddleware, accountRoutes);
+
+// analytics routes
+app.use("/api/v1/analytics", analyticsRoutes(authMiddleware));
 
 app.get("/", (req, res) => {
   res.send("Hello, World!");

@@ -5,6 +5,8 @@ const accountId = z.string().regex(/^[1-9]\d{0,18}$/, "Invalid account ID")
   .refine(s => s.length < 19 || s <= "9223372036854775807", "Account ID too large");
 
 export const createAccountSchema = z.object({
+   openingBalance: z.union([z.string(), z.number()]).transform(String)
+    .pipe(z.string().regex(/^-?[0-9]{1,12}([.][0-9]{1,2})?$/, "Use up to 12 whole digits and 2 decimals")).optional(),
   accountName: z.string().trim().min(1).max(100),
   accountType: z.enum(ACCOUNT_TYPES),
   institutionName: z.string().trim().min(1).max(150).nullable().optional(),
